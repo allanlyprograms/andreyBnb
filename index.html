@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="description" content="Андрей Махов — специалист по недвижимости. Покупка, продажа и сопровождение сделок. БНБ — недвижимость без границ.">
+<title>Андрей Махов — ваш специалист по недвижимости | БНБ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --red:#a90000;--red2:#c51b20;--ink:#263438;--muted:#687477;
+  --paper:#f7f7f5;--white:#fff;--line:#e5e7e5;--soft:#f0f1ef;
+  --serif:"Playfair Display",Georgia,serif;--sans:"Manrope",Arial,sans-serif;
+  --shadow:0 22px 70px rgba(29,42,45,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{max-width:100%;display:block}
+.container{width:min(1180px,calc(100% - 48px));margin:auto}
+section{padding:112px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--red);font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:20px}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--red)}
+h1,h2,h3{line-height:1.15}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.7px}
+.section-title{font-size:clamp(36px,4.5vw,58px);max-width:760px;margin-bottom:22px}
+.section-copy{font-size:15px;color:var(--muted);max-width:650px}
+.accent{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 23px;border:1px solid var(--red);background:var(--red);color:white;font-size:12px;font-weight:800;letter-spacing:.35px;transition:.3s;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-3px);box-shadow:0 12px 28px #26343825}
+.btn-light{background:transparent;color:var(--ink);border-color:#aeb6b5}
+.btn-light:hover{color:white}
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(247,247,245,.91);backdrop-filter:blur(18px);border-bottom:1px solid rgba(38,52,56,.08);transition:.3s}
+header.scrolled{box-shadow:0 8px 30px #26343810}
+.nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}
+.brand img{width:91px;height:auto}
+.brand-line{height:34px;width:1px;background:#cfd4d2}
+.brand-caption{font-size:9px;line-height:1.35;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:11px;font-weight:700;color:#526064;transition:.2s}
+.nav-links a:hover{color:var(--red)}
+.nav-call{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;white-space:nowrap}
+.nav-call i{color:var(--red)}
+.menu-toggle{display:none;border:0;background:none;color:var(--ink);font-size:23px;padding:8px}
+.hero{min-height:790px;padding:145px 0 72px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(115deg,#f7f7f5 0%,#f7f7f5 58%,#eceeeb 58%,#eceeeb 100%)}
+.hero:after{content:"";position:absolute;width:600px;height:600px;border:1px solid #a9000018;border-radius:50%;right:-220px;top:70px;box-shadow:0 0 0 55px #a9000006,0 0 0 110px #a9000004;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px;position:relative;z-index:1}
+.hero-copy{padding:28px 0}
+.hero-kicker{display:inline-flex;align-items:center;gap:11px;color:var(--red);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;margin-bottom:27px}
+.hero-kicker span{width:34px;height:1px;background:var(--red)}
+.hero h1{font-size:clamp(52px,6.2vw,82px);line-height:1.02;max-width:720px;margin-bottom:27px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-lead{font-size:16px;line-height:1.85;color:#657174;max-width:520px;margin-bottom:35px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.hero-note{display:flex;align-items:center;gap:15px;margin-top:56px;color:#687477;font-size:11px;letter-spacing:.3px}
+.hero-note:before{content:"";width:42px;height:1px;background:var(--red)}
+.hero-visual{height:570px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.hero-photo-wrap{height:100%;width:min(100%,455px);position:relative;overflow:hidden;background:#d9ddda;box-shadow:var(--shadow)}
+.hero-photo-wrap:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#18262932);z-index:1}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hero-stamp{position:absolute;z-index:2;left:-34px;bottom:38px;background:white;padding:19px 23px;box-shadow:0 12px 35px #26343818;min-width:235px}
+.hero-stamp strong{display:block;font-family:var(--serif);font-size:20px;font-weight:600}
+.hero-stamp span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.hero-index{position:absolute;right:-28px;top:48px;writing-mode:vertical-rl;color:#a1aaa7;font-size:10px;letter-spacing:3px}
+.hero-logo{position:absolute;right:0;bottom:0;width:112px;opacity:.92;transform:translate(15px,35px)}
+.about{background:white}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;align-items:center}
+.about-photo{position:relative;max-width:430px;padding:0 24px 24px 0}
+.about-photo:before{content:"";position:absolute;right:0;bottom:0;width:78%;height:78%;background:#f0e6e4}
+.about-photo img{position:relative;width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:center 22%;box-shadow:var(--shadow)}
+.about-copy p{font-size:14px;color:var(--muted);margin:0 0 17px;max-width:610px}
+.signature{display:flex;align-items:center;gap:17px;margin-top:30px}
+.signature-mark{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--red);line-height:1}
+.signature-text strong{display:block;font-size:12px;letter-spacing:1px}
+.signature-text span{font-size:10px;color:var(--muted)}
+.video-section{background:var(--ink);color:white;position:relative;overflow:hidden}
+.video-section:before{content:"БНБ";position:absolute;right:-15px;top:-95px;font-family:var(--serif);font-size:390px;font-weight:700;color:#ffffff06;pointer-events:none}
+.video-grid{display:grid;grid-template-columns:1fr .82fr;gap:100px;align-items:center;position:relative;z-index:1}
+.video-section .eyebrow{color:#e2a3a3}
+.video-section .eyebrow:before{background:#e2a3a3}
+.video-section .section-copy{color:#bdc6c5}
+.video-points{margin:32px 0 35px;display:grid;gap:15px}
+.video-points div{display:flex;align-items:center;gap:13px;font-size:12px;color:#e1e6e4}
+.video-points i{color:#e2a3a3;font-size:14px}
+.video-frame{width:min(100%,330px);aspect-ratio:9/16;margin:auto;border:1px solid #ffffff32;padding:9px;position:relative;box-shadow:0 28px 70px #0005}
+.video-frame:before,.video-frame:after{content:"";position:absolute;width:65px;height:65px;border-color:#c51b20;border-style:solid;z-index:2;pointer-events:none}
+.video-frame:before{left:-10px;top:-10px;border-width:1px 0 0 1px}
+.video-frame:after{right:-10px;bottom:-10px;border-width:0 1px 1px 0}
+.video-frame video{width:100%;height:100%;object-fit:cover;background:#111}
+.services{background:#f0f1ef}
+.services-head{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
+.service-card{background:white;padding:29px 24px 30px;min-height:250px;border:1px solid #e7e9e6;transition:.35s;position:relative;overflow:hidden}
+.service-card:after{content:"";position:absolute;left:0;bottom:0;width:0;height:3px;background:var(--red);transition:.35s}
+.service-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.service-card:hover:after{width:100%}
+.service-icon{width:44px;height:44px;display:grid;place-items:center;color:var(--red);background:#f8eeee;font-size:17px;margin-bottom:26px}
+.service-card h3{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:13px}
+.service-card p{font-size:11px;color:var(--muted);line-height:1.8}
+.service-no{position:absolute;right:20px;top:20px;font-size:10px;color:#c0c7c4;letter-spacing:1px}
+.advantages{background:white}
+.advantages-top{display:flex;justify-content:space-between;gap:45px;align-items:end}
+.advantages-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:52px}
+.advantage{padding:30px 28px;min-height:190px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.3s}
+.advantage:hover{background:#faf7f6}
+.advantage span{font-family:var(--serif);font-size:28px;color:#c58b8b}
+.advantage h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:15px 0 9px}
+.advantage p{font-size:11px;color:var(--muted);max-width:270px}
+.process{background:#f0f1ef}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px}
+.process-item{padding:0 26px;border-left:1px solid #d8ddda}
+.process-item:first-child{padding-left:0;border-left:0}
+.process-number{font-family:var(--serif);font-size:48px;color:var(--red);line-height:1;margin-bottom:23px}
+.process-item h3{font-family:var(--serif);font-size:20px;margin-bottom:12px}
+.process-item p{font-size:11px;color:var(--muted);max-width:210px}
+.cta{background:var(--red);color:white;text-align:center;position:relative;overflow:hidden;padding:88px 0}
+.cta:before,.cta:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #ffffff20;border-radius:50%;top:50%;transform:translateY(-50%)}
+.cta:before{left:-180px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.cta:after{right:-180px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.cta .eyebrow{justify-content:center;color:#f2c5c5}
+.cta .eyebrow:before{background:#f2c5c5}
+.cta .section-title{margin:0 auto 18px;max-width:800px}
+.cta .section-copy{color:#f1dada;margin:0 auto 30px}
+.cta .btn{background:white;color:var(--red);border-color:white}
+.cta .btn:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.contacts{background:white}
+.contacts-grid{display:grid;grid-template-columns:1fr .8fr;gap:90px;align-items:center}
+.contact-list{margin-top:34px;display:grid;gap:20px}
+.contact-item{display:flex;align-items:center;gap:16px}
+.contact-icon{width:46px;height:46px;display:grid;place-items:center;background:#f8eeee;color:var(--red);font-size:16px}
+.contact-item small{display:block;color:#899291;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.contact-item strong{font-size:14px}
+.socials{display:flex;gap:9px;margin-top:32px}
+.socials a{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:.25s}
+.socials a:hover{background:var(--red);border-color:var(--red);color:white;transform:translateY(-3px)}
+.contact-card{padding:42px;background:var(--paper);border:1px solid #eceeeb;position:relative}
+.contact-card:before{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--red)}
+.contact-card .mini-logo{width:92px;margin-bottom:25px}
+.contact-card h3{font-family:var(--serif);font-size:27px;margin-bottom:15px}
+.contact-card p{font-size:12px;color:var(--muted);margin-bottom:25px}
+footer{background:#202d30;color:#aeb9b7;padding:28px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:10px}
+.footer-inner strong{color:white;letter-spacing:1px}
+.footer-brand{display:flex;align-items:center;gap:14px}
+.footer-brand img{width:70px;padding:4px}
+.footer-brand span{line-height:1.5}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.delay-1{transition-delay:.12s}.delay-2{transition-delay:.22s}.delay-3{transition-delay:.32s}
+@media(max-width:1000px){
+ .nav-links{gap:15px}.nav-links a{font-size:10px}.nav-call{font-size:11px}
+ .hero-grid{gap:30px}.hero-visual{height:510px}.hero h1{font-size:65px}
+ .about-grid{gap:55px}.video-grid{gap:55px}.services-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ section{padding:78px 0}.container{width:min(100% - 36px,560px)}
+ .nav{height:72px}.brand img{width:78px}.brand-caption{font-size:8px}
+ .menu-toggle{display:block}.nav-call{margin-left:auto;font-size:0;gap:0}.nav-call i{font-size:17px}
+ .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#f7f7f5;padding:18px 24px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 25px #26343812}
+ .nav-links.open{display:flex}.nav-links a{padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+ .hero{padding:118px 0 65px;min-height:auto;background:linear-gradient(180deg,#f7f7f5 0%,#f7f7f5 54%,#eceeeb 54%,#eceeeb 100%)}
+ .hero-grid{grid-template-columns:1fr;gap:35px}.hero-copy{padding:0}
+ .hero h1{font-size:clamp(49px,13vw,68px)}.hero-lead{font-size:14px}
+ .hero-note{margin-top:32px}.hero-visual{height:430px;width:calc(100% - 24px);margin-left:auto}
+ .hero-photo-wrap{width:100%;max-width:390px}.hero-stamp{left:-20px;bottom:25px;padding:14px 17px;min-width:210px}
+ .hero-stamp strong{font-size:17px}.hero-index{right:-17px}.hero-logo{width:88px}
+ .about-grid,.video-grid,.contacts-grid{grid-template-columns:1fr;gap:45px}
+ .about-photo{max-width:370px;margin:auto}.about-copy p{font-size:13px}
+ .video-grid{gap:38px}.video-frame{width:min(78%,300px)}
+ .services-head,.advantages-top{display:block}.services-grid{margin-top:35px;gap:10px}
+ .service-card{min-height:220px;padding:22px 18px}.service-card h3{font-size:18px}
+ .advantages-grid{grid-template-columns:repeat(2,1fr);margin-top:35px}
+ .advantage{padding:22px 17px;min-height:175px}.advantage h3{font-size:17px}
+ .process-grid{grid-template-columns:repeat(2,1fr);gap:30px 15px;margin-top:38px}
+ .process-item{padding:0 0 0 16px}.process-item:nth-child(odd){border-left:0;padding-left:0}
+ .process-number{font-size:40px;margin-bottom:15px}
+ .cta{padding:70px 0}.cta:before,.cta:after{width:220px;height:220px}
+ .contact-card{padding:30px 25px}.footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+ .container{width:calc(100% - 30px)}.brand-line,.brand-caption{display:none}
+ .hero-actions{flex-direction:column}.hero-actions .btn{width:100%}
+ .services-grid{grid-template-columns:1fr}.service-card{min-height:0}
+ .advantages-grid{grid-template-columns:1fr}.advantage{min-height:0}
+ .hero-visual{height:390px}.hero-stamp{left:-12px}
+ .section-title{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header id="top">
+ <div class="container nav">
+  <a class="brand" href="#home" aria-label="БНБ — на главную">
+   <img src="img/logo.png" alt="БНБ — Недвижимость без границ">
+   <span class="brand-line"></span><span class="brand-caption">Андрей Махов</span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#about">Обо мне</a><a href="#video">Видео-визитка</a><a href="#services">Услуги</a><a href="#advantages">Преимущества</a><a href="#contacts">Контакты</a>
+  </nav>
+  <a class="nav-call" href="tel:+79228860225"><i class="fa-solid fa-phone"></i><span>+7 (922) 886-02-25</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <div class="hero-kicker"><span></span> Ваш специалист по недвижимости</div>
+   <h1>Андрей<br><em>Махов.</em><br>Недвижимость<br>без границ.</h1>
+   <p class="hero-lead">Помогаю найти правильное решение — купить, продать или инвестировать в недвижимость. Лично сопровождаю вас на каждом важном этапе.</p>
+   <div class="hero-actions">
+    <a class="btn" href="#contacts">Обсудить вашу задачу <i class="fa-solid fa-arrow-right"></i></a>
+    <a class="btn btn-light" href="#video"><i class="fa-regular fa-circle-play"></i> Познакомиться</a>
+   </div>
+   <div class="hero-note">Личный подход. Понятные решения. Уверенность в каждом шаге.</div>
+  </div>
+  <div class="hero-visual">
+   <div class="hero-photo-wrap"><img class="hero-photo" src="img/andrey.png" alt="Андрей Махов — специалист по недвижимости"></div>
+   <div class="hero-stamp"><strong>Махов Андрей Николаевич</strong><span>Ваш специалист по недвижимости</span></div>
+   <div class="hero-index">BNB REAL ESTATE · НЕДВИЖИМОСТЬ БЕЗ ГРАНИЦ</div>
+   <img class="hero-logo" src="img/logo.png" alt="БНБ">
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="container about-grid">
+  <div class="about-photo reveal"><img src="img/andrey2.png" alt="Андрей Махов"></div>
+  <div class="about-copy reveal delay-1">
+   <div class="eyebrow">Давайте знакомиться</div>
+   <h2 class="section-title">За каждой сделкой<br>стоит <span class="accent">человек.</span></h2>
+   <p>Меня зовут Андрей Махов. Я помогаю людям находить лучшие решения в сфере недвижимости — от покупки квартиры для жизни до подбора инвестиционного объекта.</p>
+   <p>Моя задача — не просто показать варианты. Важно разобраться в ваших целях, подобрать подходящие объекты, уделить внимание документам и провести вас через каждый этап сделки.</p>
+   <p>Ценю доверие клиентов, поэтому делаю ставку на открытость, профессионализм и индивидуальный подход.</p>
+   <div class="signature"><div class="signature-mark">А.М.</div><div class="signature-text"><strong>АНДРЕЙ МАХОВ</strong><span>Специалист по недвижимости · БНБ</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="video-section" id="video">
+ <div class="container video-grid">
+  <div class="reveal">
+   <div class="eyebrow">Личное знакомство</div>
+   <h2 class="section-title">Лучше один раз<br><span style="color:#e2a3a3">увидеть.</span></h2>
+   <p class="section-copy">Прежде чем начать сотрудничество, предлагаю познакомиться лично. В коротком видео расскажу о себе, своей работе и о том, чем могу быть полезен именно вам.</p>
+   <div class="video-points">
+    <div><i class="fa-solid fa-check"></i> Личное знакомство с вашим специалистом</div>
+    <div><i class="fa-solid fa-check"></i> Мой подход к работе с недвижимостью</div>
+    <div><i class="fa-solid fa-check"></i> Готовность помочь с вашей задачей</div>
+   </div>
+   <a href="#contacts" class="btn">Связаться с Андреем <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="video-frame reveal delay-1">
+   <video controls playsinline preload="metadata" poster="img/andrey3.png">
+    <source src="video/visitka.mp4" type="video/mp4">Ваш браузер не поддерживает видео.
+   </video>
+  </div>
+ </div>
+</section>
+
+<section class="services" id="services">
+ <div class="container">
+  <div class="services-head reveal">
+   <div><div class="eyebrow">Чем я могу помочь</div><h2 class="section-title">Решения для ваших<br><span class="accent">задач.</span></h2></div>
+   <p class="section-copy">От первого вопроса до финальной подписи. Подключаюсь там, где нужна помощь специалиста и внимательное отношение к деталям.</p>
+  </div>
+  <div class="services-grid">
+   <article class="service-card reveal"><span class="service-no">01 / 04</span><div class="service-icon"><i class="fa-solid fa-house"></i></div><h3>Покупка недвижимости</h3><p>Подбор квартир, домов и инвестиционных объектов с учётом ваших целей, бюджета и пожеланий.</p></article>
+   <article class="service-card reveal delay-1"><span class="service-no">02 / 04</span><div class="service-icon"><i class="fa-solid fa-key"></i></div><h3>Продажа недвижимости</h3><p>Помощь в продаже квартиры или дома. Сопровождение процесса от подготовки до завершения сделки.</p></article>
+   <article class="service-card reveal delay-2"><span class="service-no">03 / 04</span><div class="service-icon"><i class="fa-solid fa-earth-europe"></i></div><h3>Недвижимость в мире</h3><p>Поиск подходящих объектов в разных странах с учётом ваших задач и возможностей.</p></article>
+   <article class="service-card reveal delay-3"><span class="service-no">04 / 04</span><div class="service-icon"><i class="fa-solid fa-file-shield"></i></div><h3>Сопровождение сделки</h3><p>Внимание к документам, проверка юридической чистоты объекта и помощь на каждом этапе.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="advantages" id="advantages">
+ <div class="container">
+  <div class="advantages-top reveal"><div><div class="eyebrow">Почему мне доверяют</div><h2 class="section-title">Важен не просто объект.<br><span class="accent">Важен результат.</span></h2></div><p class="section-copy">Недвижимость — серьёзное решение. Поэтому в работе важны не громкие обещания, а внимание, ответственность и понятные действия.</p></div>
+  <div class="advantages-grid">
+   <article class="advantage reveal"><span>01</span><h3>Индивидуальный подход</h3><p>Сначала разбираемся в ваших целях, затем подбираем решение.</p></article>
+   <article class="advantage reveal delay-1"><span>02</span><h3>Комплексная работа</h3><p>Сопровождение от первого обращения до завершения сделки.</p></article>
+   <article class="advantage reveal delay-2"><span>03</span><h3>Прозрачность</h3><p>Понятные условия, открытая коммуникация и внимание к деталям.</p></article>
+   <article class="advantage reveal"><span>04</span><h3>Широкая география</h3><p>Работа с недвижимостью в разных странах и направлениях.</p></article>
+   <article class="advantage reveal delay-1"><span>05</span><h3>Внимание к документам</h3><p>Изучение документов и юридических аспектов объекта.</p></article>
+   <article class="advantage reveal delay-2"><span>06</span><h3>Нацеленность на результат</h3><p>Главная цель — найти решение, которое действительно вам подходит.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="process">
+ <div class="container">
+  <div class="eyebrow reveal">Просто и понятно</div>
+  <h2 class="section-title reveal">От первого разговора<br>до <span class="accent">результата.</span></h2>
+  <div class="process-grid">
+   <article class="process-item reveal"><div class="process-number">01</div><h3>Знакомство</h3><p>Обсуждаем вашу задачу, пожелания и бюджет.</p></article>
+   <article class="process-item reveal delay-1"><div class="process-number">02</div><h3>Подбор</h3><p>Находим и рассматриваем подходящие объекты.</p></article>
+   <article class="process-item reveal delay-2"><div class="process-number">03</div><h3>Проверка</h3><p>Изучаем документы и условия сделки.</p></article>
+   <article class="process-item reveal delay-3"><div class="process-number">04</div><h3>Результат</h3><p>Сопровождаем процесс до завершения сделки.</p></article>
+  </div>
+ </div>
+</section>
+
+<!--
+<section class="cta">
+ <div class="container reveal">
+  <div class="eyebrow">Ваш следующий шаг</div>
+  <h2 class="section-title">Есть задача с недвижимостью?<br>Давайте обсудим.</h2>
+  <p class="section-copy">Расскажите, что вы планируете. Вместе найдём подходящее решение.</p>
+  <a href="tel:+79228860225" class="btn"><i class="fa-solid fa-phone"></i> Позвонить Андрею</a>
+ </div>
+</section>
+-->
+
+<section class="contacts" id="contacts">
+ <div class="container contacts-grid">
+  <div class="reveal">
+   <div class="eyebrow">Всегда на связи</div>
+   <h2 class="section-title">Давайте обсудим<br><span class="accent">вашу недвижимость.</span></h2>
+   <p class="section-copy">Выберите удобный способ связи. Буду рад ответить на ваши вопросы.</p>
+   <div class="contact-list">
+    <div class="contact-item"><div class="contact-icon"><i class="fa-solid fa-phone"></i></div><div><small>Основной телефон</small><strong><a href="tel:+79228860225">+7 (922) 886-02-25</a></strong></div></div>
+    <div class="contact-item"><div class="contact-icon"><i class="fa-solid fa-phone-volume"></i></div><div><small>Дополнительный номер</small><strong><a href="tel:600225">600-225</a></strong></div></div>
+   </div>
+   <div class="socials">
+    <a href="https://www.instagram.com/andrei_rieltor_bnb56?igsh=MW1kMmhqcm40MXpoYQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://t.me/andreirieltorbnb56" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+    <a href="https://max.ru/join/ZaDOxqxCTJ-PfY1jMc0kPcpWkkjMbCUF58fNCwSz8eg" target="_blank" rel="noopener noreferrer" aria-label="MAX"><i class="fa-solid fa-video"></i></a>
+    <a href="https://vk.com/ulitka148" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><i class="fa-brands fa-vk"></i></a>
+   </div>
+  </div>
+  <aside class="contact-card reveal delay-1">
+   <img class="mini-logo" src="img/logo.png" alt="БНБ">
+   <h3>Недвижимость начинается с разговора.</h3>
+   <p>Неважно, хотите ли вы приобрести квартиру, продать дом или подобрать объект за рубежом. Первый шаг — просто связаться со мной.</p>
+   <a href="https://t.me/andreirieltorbnb56" target="_blank" rel="noopener noreferrer" class="btn">Написать в Telegram <i class="fa-brands fa-telegram"></i></a>
+  </aside>
+ </div>
+</section>
+</main>
+<footer><div class="container footer-inner">
+ <div class="footer-brand"><img src="img/logo.png" alt="БНБ"><span><strong>АНДРЕЙ МАХОВ</strong><br>Специалист по недвижимости</span></div>
+ <div>© 2026 · БНБ — Недвижимость без границ</div>
+</div></footer>
+<script>
+const header=document.getElementById('top');
+const toggle=document.getElementById('menuToggle');
+const links=document.getElementById('navLinks');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>20),{passive:true});
+toggle.addEventListener('click',()=>{
+ const opened=links.classList.toggle('open');
+ toggle.setAttribute('aria-expanded',String(opened));
+ toggle.innerHTML=opened?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+ links.classList.remove('open');toggle.setAttribute('aria-expanded','false');
+ toggle.innerHTML='<i class="fa-solid fa-bars"></i>';
+}));
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
